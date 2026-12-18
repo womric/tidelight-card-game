@@ -3,53 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIDELIGHT — a lantern-lit card duel</title>
+<title>PEKING CLASH — a Peking-opera card duel</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="scene" aria-hidden="true">
-  <svg id="sceneSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0a1830"/><stop offset="55%" stop-color="#14304f"/><stop offset="100%" stop-color="#1d4a63"/>
-      </linearGradient>
-      <radialGradient id="moonGlow"><stop offset="0%" stop-color="#f2e7c4" stop-opacity=".55"/><stop offset="100%" stop-color="#f2e7c4" stop-opacity="0"/></radialGradient>
-      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#e8cf96" stop-opacity=".13"/><stop offset="55%" stop-color="#e8cf96" stop-opacity=".045"/><stop offset="100%" stop-color="#e8cf96" stop-opacity="0"/>
-      </linearGradient>
-      <filter id="beamSoft" x="-15%" y="-60%" width="130%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
-      <filter id="beamCore" x="-15%" y="-80%" width="130%" height="260%"><feGaussianBlur stdDeviation="11"/></filter>
-    </defs>
-    <rect width="1440" height="900" fill="url(#sky)"/>
-    <g id="stars"></g>
-    <circle cx="1180" cy="150" r="86" fill="url(#moonGlow)"/>
-    <circle cx="1180" cy="150" r="46" fill="#efe3c2"/>
-    <circle cx="1160" cy="136" r="9" fill="#ddd0ab"/><circle cx="1200" cy="166" r="6" fill="#ddd0ab"/>
-    <g class="beam">
-      <polygon points="204,356 830,262 830,404" fill="url(#beam)" filter="url(#beamSoft)"/>
-      <polygon points="204,358 760,300 760,384" fill="url(#beam)" filter="url(#beamCore)" opacity=".8"/>
-    </g>
-    <g id="lighthouse">
-      <path d="M120 900 L150 640 L250 640 L285 900Z" fill="#0c1c2e"/>
-      <path d="M168 640 L178 380 L222 380 L232 640Z" fill="#e9eef2"/>
-      <path d="M172 560 L228 560 L226 500 L174 500Z" fill="#a8503f"/>
-      <path d="M176 450 L224 450 L222 400 L178 400Z" fill="#a8503f"/>
-      <rect x="172" y="338" width="56" height="46" rx="6" fill="#d9b96a"/>
-      <rect x="186" y="348" width="28" height="26" rx="4" fill="#f4e3b2"/>
-      <path d="M164 340 L200 306 L236 340Z" fill="#12283f"/>
-      <rect x="192" y="580" width="16" height="30" rx="7" fill="#12283f"/><path d="M206 380 L222 380 L232 640 L212 640Z" fill="#0c1c2e" opacity=".22"/><path d="M164 384 h72" stroke="#12283f" stroke-width="5"/>
-    </g>
-    <path d="M0 700 Q180 660 360 695 Q540 730 720 695 Q900 660 1080 695 Q1260 730 1440 695 L1440 900 L0 900Z" fill="#0e3350" opacity=".85" class="wave w1"/>
-    <path d="M0 770 Q200 730 400 765 Q600 800 800 765 Q1000 730 1200 765 Q1340 788 1440 765 L1440 900 L0 900Z" fill="#0a2740" opacity=".92" class="wave w2"/>
-    <path d="M0 840 Q240 805 480 838 Q720 870 960 838 Q1200 805 1440 838 L1440 900 L0 900Z" fill="#061a2e" class="wave w3"/>
-  </svg>
+  <div class="curtain curtain-l"></div>
+  <div class="curtain curtain-r"></div>
+  <div class="valance"></div>
   <div id="vignette"></div>
 </div>
 
 <header id="topbar">
-  <div id="brand">TIDELIGHT</div>
-  <div id="gloryBox" title="Glory score — chain cards to multiply it">
-    <span class="glory-label" id="gloryLabel">GLORY</span><span id="gloryNum">0</span><span id="multBadge"></span>
+  <div id="brand">PEKING CLASH</div>
+  <div id="gloryBox" title="Applause score — chain cards to multiply it">
+    <span class="glory-label" id="gloryLabel">APPLAUSE</span><span id="gloryNum">0</span><span id="multBadge"></span>
   </div>
   <div id="relicBar"></div>
   <div id="hpBox"></div>
@@ -61,21 +29,21 @@
   <!-- TITLE -->
   <section id="screen-title" class="screen">
     <div id="titleHero"></div>
-    <h1 id="gameTitle">TIDELIGHT</h1>
-    <p id="tagline">Five stops to the Drowned King. What your cards are worth depends on the tide.</p>
+    <h1 id="gameTitle">PEKING CLASH</h1>
+    <p id="tagline">Five acts to the Old Sheng. The drums decide what your cards are worth.</p>
     <div id="titleCards"></div>
-    <div class="btn-row"><button id="startBtn" class="big-btn">Set Sail</button></div>
+    <div class="btn-row"><button id="startBtn" class="big-btn">Strike the Gong</button></div>
     <div id="howto">
-      <div><b>The Tide</b><span><em>Flood</em> and <em>Ebb</em> swap every turn. On Flood your center minion hits for +1 and spells deal +1; on Ebb your flank minions gain 2 shield.</span></div>
-      <div><b>Chaining</b><span>Each card played in a turn adds ×0.5 to your Glory multiplier. Holding cheap cards for one big turn pays more than trickling them out.</span></div>
-      <div><b>The Route</b><span>Five stops, your pick at each: fight for a new card, rest to heal 12, or take a relic. The Drowned King is last.</span></div>
+      <div><b>The Beat</b><span><em>Fast Beat</em> and <em>Slow Beat</em> swap every turn. On Fast Beat your center performer hits for +1 and spells deal +1; on Slow Beat your flank performers gain 2 shield.</span></div>
+      <div><b>Combo</b><span>Each card played in a turn adds ×0.5 to your Applause multiplier. Holding cheap cards for one big turn pays more than trickling them out.</span></div>
+      <div><b>Five Acts</b><span>Five acts, your pick at each: duel for a new card, rest in the wings to heal 12, or open the prop chest. The Old Sheng closes the show.</span></div>
     </div>
-    <p class="keys-hint" id="keysHint">Mouse or keys 1–8 to play cards · Enter ends turn · T cycles attacker</p>
+    <p class="keys-hint" id="keysHint">Mouse or keys 1–8 to play cards · Enter ends turn · T cycles attacker · Esc cancels</p>
   </section>
 
   <!-- MAP -->
   <section id="screen-map" class="screen hidden">
-    <h2 class="screen-title" id="mapTitle">Chart Your Course</h2>
+    <h2 class="screen-title" id="mapTitle">Set the Programme</h2>
     <p id="mapSub" class="screen-sub"></p>
     <div id="mapPath"></div>
     <div id="mapOpts"></div>
@@ -87,7 +55,7 @@
     <div id="foeRow" class="hero-row"></div>
     <div id="board">
       <div id="tideWater"></div>
-      <div id="laneLabels"><span id="laneL">◀ FLANK</span><span id="laneC">CENTER</span><span id="laneR">FLANK ▶</span></div>
+      <div id="laneLabels"><span id="laneL">LEFT WING</span><span id="laneC">CENTER</span><span id="laneR">RIGHT WING</span></div>
       <div id="boardFoe" class="board-row"></div>
       <div id="boardMid"><span id="tideBadge"></span><span id="chainBadge"></span></div>
       <div id="boardMe" class="board-row"></div>
@@ -98,7 +66,7 @@
 
   <!-- REWARD -->
   <section id="screen-reward" class="screen hidden">
-    <h2 class="screen-title" id="rewardTitle">Spoils of the Tide</h2>
+    <h2 class="screen-title" id="rewardTitle">Curtain Call</h2>
     <p class="screen-sub" id="rewardSub">Choose one</p>
     <div id="rewardOpts"></div>
     <button id="skipReward" class="ghost-btn">Skip · heal 4</button>
@@ -110,7 +78,7 @@
     <h2 id="endTitle"></h2>
     <p id="endText"></p>
     <div id="endStats"></div>
-    <button id="againBtn" class="big-btn">Sail Again</button>
+    <button id="againBtn" class="big-btn">One More Act</button>
   </section>
 </main>
 

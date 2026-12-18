@@ -1,4 +1,4 @@
-# TIDELIGHT
+# PEKING CLASH
 
 [![make.fun bounty](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
 ![rank](https://make.fun/badge/best-card-game-20261218-0000/womric/tidelight-card-game/rank.svg)
@@ -6,9 +6,9 @@
 
 Entry for the [make.fun "Make the best card game" bounty](https://make.fun/bounty/best-card-game-20261218-0000).
 
-An original single-player card game for the desktop browser. Five stops stand
-between you, the Lantern Keeper, and the Drowned King — and what your cards are
-worth depends on the tide.
+An original single-player card game for the desktop browser, staged as a
+Peking-opera duel. Five acts stand between you, the Huadan, and the Old Sheng —
+and what your cards are worth depends on the drum beat.
 
 ## How to play
 
@@ -17,15 +17,15 @@ files — no network requests, no dependencies. English by default; the button a
 the top right switches to Chinese.
 
 - Pick a route stop by stop: battles, elites, rest, relics, and the boss.
-- In battle, summon sea creatures onto three lanes (flank / center / flank) and
+- In battle, summon opera performers onto three lanes (flank / center / flank) and
   cast spells with your energy. Click a card, then a lane or target; click a
   ready minion, then an enemy. Keys **1-8** play cards, **Enter** ends the
   turn, **T** cycles the attacker, **Esc** cancels.
-- **The tide** alternates every turn: on Flood your center minion hits for +1
-  and spells deal +1; on Ebb your flank minions gain 2 shield.
-- **Chaining:** each card played in a turn adds x0.5 to your Glory multiplier.
+- **The beat** alternates every turn: on Fast Beat your center performer hits
+  for +1 and spells deal +1; on Slow Beat your flank performers gain 2 shield.
+- **Combo:** each card played in a turn adds x0.5 to your Applause multiplier.
 - Win a battle to draft a new card (or skip to heal), keep your HP between
-  stops, and bring the Drowned King down before your lantern goes dark.
+  stops, and bring the Old Sheng down before the house lights fade.
 
 ## Layout
 

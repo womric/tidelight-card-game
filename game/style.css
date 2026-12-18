@@ -692,3 +692,230 @@ html[lang="zh-CN"] #tagline{margin-bottom:16px}
 #titleHero .hero-img,#endArt .hero-img{object-position:center 12%}
 
 .minion .art-img{object-position:center 46%}
+
+/* ===== v9 Peking-opera stage: deep red / gold / ink black / sleeve pink =====
+   Flat painted surfaces, hairline gold rules, no gloss. The board is the
+   stage floor; side curtains + valance frame every screen. */
+:root{--gold:#e8c87a;--gold2:#b8862f;--ink:#f2e6cf;--panel:rgba(34,12,14,.9);
+  --red:#c93a2e;--red-d:#6e1710;--pink:#e8a0b4;--cream:#f2e6cf}
+body{background:#140608;color:var(--ink)}
+#scene{pointer-events:none;background:url('assets/bg.webp') center/cover no-repeat #1a0708}
+#scene::after{z-index:1;background:linear-gradient(180deg,rgba(26,5,6,.5),rgba(26,5,6,.22) 42%,rgba(20,4,5,.62))}
+#vignette{z-index:3;background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(12,2,3,.5) 100%)}
+.curtain{position:absolute;top:54px;bottom:0;width:46px;z-index:2;opacity:.94;
+  background:repeating-linear-gradient(90deg,#4a0e0a 0 7px,#7e1d14 7px 14px,#5e130e 14px 21px)}
+.curtain-l{left:0;border-right:2px solid rgba(216,178,106,.55)}
+.curtain-r{right:0;border-left:2px solid rgba(216,178,106,.55);
+  background:repeating-linear-gradient(90deg,#5e130e 0 7px,#7e1d14 7px 14px,#4a0e0a 14px 21px)}
+.valance{position:absolute;top:54px;left:0;right:0;height:26px;z-index:2;opacity:.94;
+  background:radial-gradient(circle at 23px -6px,transparent 21px,#6e1710 22px);
+  background-size:46px 26px;border-bottom:2px solid rgba(216,178,106,.55)}
+.mote{background:#e8c87a;opacity:.55}
+@media (max-width:760px){.curtain{width:18px}.valance{height:18px;background-size:36px 18px}}
+
+/* top bar */
+#topbar{background:rgba(22,6,7,.95);border-bottom:1px solid rgba(216,178,106,.4)}
+#brand{color:var(--gold)}
+#gloryBox{border-color:rgba(216,178,106,.55)}
+.glory-label{color:#cbb59a}
+#gloryNum{color:#ffe9b8}
+#multBadge{color:#ffb35c}
+.relic-chip{border-color:rgba(216,178,106,.55)}
+#hpBox{color:#f0b8a6}
+.lang-btn,.icon-btn{border-color:rgba(216,178,106,.55);color:var(--gold)}
+.lang-btn:hover,.icon-btn:hover{background:rgba(201,58,46,.25)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* headings + buttons */
+.screen-title{color:#f0d9a0}
+.screen-sub{color:#d8c4a8}
+.big-btn{background:#a82c20;border:1.5px solid #e8c87a;color:#fdf3dc;
+  box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.big-btn:hover{filter:brightness(1.12)}
+.ghost-btn{border-color:rgba(216,178,106,.6);color:var(--gold);background:rgba(34,12,14,.75)}
+.ghost-btn:hover{background:rgba(201,58,46,.22)}
+#gameTitle{color:#f0d9a0;text-shadow:0 3px 0 rgba(110,23,16,.9),0 10px 28px rgba(0,0,0,.7)}
+html[lang="zh-CN"] #gameTitle{letter-spacing:18px;text-indent:18px}
+#tagline{color:#e0cdb0}
+#howto>div{background:rgba(34,12,14,.85);border:1px solid rgba(216,178,106,.35)}
+#howto b{color:var(--gold)}
+#howto span{color:#e8dcc4}
+#howto em{color:var(--pink);font-style:normal;font-weight:bold}
+.keys-hint{color:#bfa586}
+
+/* cards: parchment in a vermillion frame, ink-black cost gong */
+.card{background:#f3e3c2;border:2px solid #7e241c;color:#2c1a12;
+  box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 0 2px rgba(184,134,47,.55)}
+.card .art{border:1px solid rgba(90,40,20,.45);background:#2a0f10}
+.card .ctext{color:#54402a}
+.card .cost{background:#1c1214;border:2px solid #e8c87a;color:#ffe9b8}
+.card .atk{background:#b03a24;border-color:#f3e3c2}
+.card .chp{background:#2f5d50;border-color:#f3e3c2}
+.card.rar-rare{border-color:#2e6f8e}
+.card.rar-epic{border-color:#a83a5e}
+.card .rar{background:#7d5a2c}
+.card.rar-rare .rar{background:#2e6f8e}
+.card.rar-epic .rar{background:#a83a5e}
+.card .keyhint{color:#8a6d2f}
+#hand .card:hover:not(:disabled),#rewardOpts .card:hover{box-shadow:0 18px 32px rgba(0,0,0,.6)}
+.card.selected{border-color:#e8c87a;box-shadow:0 18px 34px rgba(0,0,0,.6),0 0 0 2px #c93a2e!important}
+
+/* route screen */
+.map-dot{background:rgba(34,12,14,.92);border-color:#8a5a3a;color:#d8c4a8}
+.map-dot.done{background:#274a34;border-color:#5f9a72;color:#cfe6d4}
+.map-dot.now{border-color:#e8c87a;color:#ffe9b8;background:rgba(110,23,16,.92)}
+.map-link{background:rgba(216,178,106,.5)}
+.node-card{background:rgba(36,13,15,.94);border:1px solid rgba(216,178,106,.4)}
+.node-card:hover{border-color:rgba(232,200,122,.85)}
+.node-card .nicon{color:#e8c87a}
+.node-card b{color:#f0d9a0}
+.node-card span{color:#e8dcc4}
+#deckInfo{background:rgba(34,12,14,.85);border-color:rgba(216,178,106,.32);color:#d8c4a8}
+#deckInfo b{color:var(--gold)}
+
+/* battle: the board is the stage floor */
+.hero-name{color:#f0d9a0}
+.hero-quote{color:#cbb59a}
+.hpbar{border-color:rgba(216,178,106,.5)}
+.hpbar i{background:#c0392b}
+.hpbar.me i{background:#3f8a5f}
+.turn-pill,#foeRow .turn-pill,#foeRow>div.turn-pill{background:rgba(34,12,14,.9);
+  border:1px solid rgba(216,178,106,.4);color:#e8dcc4}
+#board{background:rgba(42,15,16,.93);border:1.5px solid rgba(216,178,106,.5);
+  box-shadow:0 16px 38px rgba(0,0,0,.55),inset 0 0 0 3px rgba(110,23,16,.6)}
+#board.flood{box-shadow:0 16px 38px rgba(0,0,0,.55),inset 0 0 0 3px rgba(201,58,46,.75)}
+/* beat wash across the stage floor: fast = vermillion, slow = sleeve pink */
+#tideWater{background:rgba(201,58,46,.2);border-top:2px solid rgba(232,200,122,.65)}
+#board.ebb #tideWater{background:rgba(232,160,180,.15);border-top-color:rgba(232,160,180,.6)}
+#laneLabels{color:#d8b98a}
+.lane{border:1.5px dashed rgba(216,178,106,.4);background:rgba(242,230,207,.03)}
+.lane.center{border-color:rgba(232,200,122,.7);background:rgba(201,58,46,.1)}
+.lane.empty-hint:hover{border-color:#e8c87a;background:rgba(201,58,46,.18)}
+.lane .lane-ghost{color:#e8c87a}
+#tideBadge{background:rgba(26,7,8,.92)}
+#tideBadge.flood{color:#ffb35c;border-color:rgba(201,58,46,.85)}
+#tideBadge.ebb{color:#f3c3d2;border-color:rgba(232,160,180,.7)}
+#chainBadge{color:#ffb35c}
+.minion{background:#f3e3c2;border:2px solid #7e241c;color:#2c1a12;
+  box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 0 2px rgba(184,134,47,.5)}
+.minion .art{background:#2a0f10}
+.minion .kw{color:#8a4a1e}
+.minion .atk{background:#b03a24;border-color:#f3e3c2}
+.minion .chp{background:#2f5d50;border-color:#f3e3c2}
+.minion .chp.hurt{background:#8f1d12;color:#ffe1da}
+.minion .shieldpip{background:#2e6f8e;border-color:#f3e3c2}
+.minion.ready{border-color:#5f9a72}
+.minion.attacker{border-color:#e8c87a;box-shadow:0 14px 28px rgba(0,0,0,.6),0 0 0 2px #c93a2e}
+@keyframes targetGlow{50%{filter:drop-shadow(0 0 12px rgba(201,58,46,.9))}}
+.hero-frame{border-color:#c9a24d;background:#2a0f10}
+.orb{background:radial-gradient(circle at 38% 34%,#ffe9b8,#c9a24d 62%,#8a6420);
+  border:1.5px solid #f3e3c2}
+.orb.spent{background:#33201e;border-color:#5a4038}
+#powerBtn{background:#7e241c;border:1.5px solid #e8c87a;color:#fdf3dc}
+#endTurnBtn{background:#c8a452;border:1.5px solid #ffe9b8;color:#2c1a08}
+#hintLine{color:#d8c4a8}
+#toast{background:rgba(34,12,14,.96);border-color:rgba(216,178,106,.6);color:#f0d9a0}
+
+/* reward + end */
+.relic-card{background:rgba(40,16,17,.95);border:1px solid rgba(216,178,106,.5)}
+.relic-card b{color:#f0d9a0}
+.relic-card span{color:#e8dcc4}
+#endTitle{color:#f0d9a0}
+#endText{color:#d8c4a8}
+.stat-box{background:rgba(34,12,14,.9);border-color:rgba(216,178,106,.38)}
+.stat-box b{color:#ffe9b8}
+.stat-box span{color:#cbb59a}
+
+/* ===== v9 combat fx ===== */
+/* damage numbers: heavy outline, pop overshoot */
+.floater{white-space:nowrap;font-weight:900;letter-spacing:.5px;
+  -webkit-text-stroke:1.5px rgba(46,8,4,.92);
+  text-shadow:0 2px 0 rgba(46,8,4,.9),0 4px 12px rgba(0,0,0,.75)}
+.floater.crit{animation:floatCrit 1.15s ease-out forwards}
+@keyframes floatCrit{0%{opacity:0;transform:translate(-50%,-30%) scale(.4) rotate(-6deg)}
+  16%{opacity:1;transform:translate(-50%,-62%) scale(1.45) rotate(2deg)}
+  30%{transform:translate(-50%,-78%) scale(1.12) rotate(0)}
+  100%{opacity:0;transform:translate(-50%,-205%) scale(1.05)}}
+.floater.chainburst{background:#6e1710;border:2px solid #e8c87a;border-radius:8px;
+  padding:4px 18px;color:#ffe9b8;animation:chainPop 1.05s ease-out forwards}
+@keyframes chainPop{0%{opacity:0;transform:translate(-50%,-40%) scale(.5) rotate(-4deg)}
+  18%{opacity:1;transform:translate(-50%,-58%) scale(1.3) rotate(1.5deg)}
+  34%{transform:translate(-50%,-66%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
+/* sleeve / blade arcs */
+.slash{position:absolute;width:158px;height:158px;pointer-events:none;
+  transform:translate(-50%,-50%) rotate(var(--rot,-32deg));
+  animation:slashIn .4s ease-out forwards}
+.slash svg{width:100%;height:100%;overflow:visible}
+.slash path{fill:none;stroke-linecap:round}
+.arc-sleeve{stroke:rgba(243,195,210,.85);stroke-width:13}
+.arc-blade{stroke:#fff6e0;stroke-width:5.5}
+.arc2{stroke:rgba(255,217,138,.9);stroke-width:4}
+.slash-big{width:205px;height:205px}
+@keyframes slashIn{0%{opacity:0;scale:.55}22%{opacity:1}
+  55%{opacity:1;scale:1.12}100%{opacity:0;scale:1.28}}
+/* shock ring on hit / summon / heal */
+.ring{position:absolute;width:34px;height:34px;border-radius:50%;pointer-events:none;
+  border:3.5px solid #ffd98a;transform:translate(-50%,-50%);
+  animation:ringOut .55s ease-out forwards}
+@keyframes ringOut{0%{opacity:.95;scale:.5}100%{opacity:0;scale:3.4}}
+/* attacker lunges at its actual target */
+.minion.lunge-dir{position:relative;z-index:6;animation:lungeDir .44s ease}
+@keyframes lungeDir{38%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.16) rotate(var(--rot,0))}
+  58%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.1) rotate(var(--rot,0))}}
+/* hit flash + jitter on the victim */
+.hitflash{animation:hitFlash .36s ease}
+@keyframes hitFlash{18%{filter:brightness(2.5) saturate(.35);transform:translateX(-5px) rotate(-1.6deg)}
+  42%{filter:brightness(1.7);transform:translateX(4px) rotate(1.2deg)}
+  68%{transform:translateX(-2px)}100%{filter:none;transform:none}}
+/* screen shake (board + hand, top bar stays put) */
+.hitshake{animation:hitShake .32s ease}
+.hitshake-big{animation:hitShakeBig .36s ease}
+@keyframes hitShake{20%{transform:translate(-4px,2px)}45%{transform:translate(4px,-2px)}
+  70%{transform:translate(-2px,1px)}}
+@keyframes hitShakeBig{15%{transform:translate(-8px,4px) rotate(-.25deg)}
+  40%{transform:translate(7px,-4px) rotate(.25deg)}65%{transform:translate(-5px,2px)}
+  85%{transform:translate(3px,-1px)}}
+/* hero surge / recoil (also the missing-pose fallback) */
+.hero-portrait.strike-me{animation:strikeMe .46s ease}
+.hero-portrait.strike-foe{animation:strikeFoe .46s ease}
+.hero-portrait.recoil{animation:recoil .44s ease}
+@keyframes strikeMe{40%{transform:translate(30px,-12px) scale(1.2) rotate(3deg)}}
+@keyframes strikeFoe{40%{transform:translate(24px,20px) scale(1.2) rotate(-3deg)}}
+@keyframes recoil{30%{transform:translate(-14px,4px) scale(.94) rotate(-4deg)}
+  60%{transform:translate(6px,-2px) scale(1.02) rotate(2deg)}}
+/* played card flies from hand to centre stage */
+.flycard{position:absolute;width:112px;height:156px;border-radius:10px;overflow:hidden;
+  background:#f3e3c2;border:2px solid #7e241c;pointer-events:none;
+  box-shadow:0 18px 36px rgba(0,0,0,.6);
+  transform:translate(-50%,-50%);
+  animation:flyIn .5s cubic-bezier(.25,.8,.35,1) forwards}
+.flycard .art{height:112px}
+.flycard .art .art-img{width:100%;height:100%;object-fit:cover;display:block}
+.flycard .fname{font-size:13px;font-weight:bold;color:#2c1a12;text-align:center;padding:5px 4px}
+@keyframes flyIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(.68)}
+  18%{opacity:1}
+  72%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(2deg) scale(1.14)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 14px)) rotate(0) scale(1.2)}}
+/* curtain banner for entrances / turn changes */
+.turnbanner{position:absolute;left:50%;top:36%;pointer-events:none;white-space:nowrap;
+  transform:translate(-50%,-50%);background:#6e1710;color:#ffe9b8;
+  border-top:2.5px solid #e8c87a;border-bottom:2.5px solid #e8c87a;
+  padding:12px 54px;font-size:34px;font-weight:900;letter-spacing:4px;
+  box-shadow:0 18px 44px rgba(0,0,0,.6);
+  animation:bannerIn 1.12s ease forwards}
+.turnbanner::before,.turnbanner::after{content:'';position:absolute;top:0;bottom:0;width:26px;
+  background:repeating-linear-gradient(90deg,#4a0e0a 0 5px,#7e1d14 5px 10px)}
+.turnbanner::before{left:0}.turnbanner::after{right:0}
+.banner-small{font-size:23px;padding:9px 42px;letter-spacing:3px}
+.banner-foe{font-size:30px}
+@keyframes bannerIn{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.55)}
+  16%{opacity:1;transform:translate(-50%,-50%) scaleX(1.04)}
+  24%{transform:translate(-50%,-50%) scaleX(1)}
+  78%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scaleX(1)}}
+@media (max-width:760px){.turnbanner{font-size:23px;padding:10px 36px;letter-spacing:2px}
+  .banner-small{font-size:18px}.slash{width:118px;height:118px}.slash-big{width:152px;height:152px}}
+/* v9.1 screenshot fixes: title portrait clears the wordmark, banner clears the beat badge */
+#titleHero{width:124px;height:124px}
+#gameTitle{margin-top:8px}
+.turnbanner{top:32.5%}

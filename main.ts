@@ -1,4 +1,4 @@
-// TIDELIGHT entry (Node 22, standard library only): an original card game in game/
+// PEKING CLASH entry (Node 22, standard library only): an original card game in game/
 // (game/index.html, plain static files a desktop browser loads offline, no network request).
 // This program copies game/ and screenshots/ from beside this file to /output and writes
 // /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
