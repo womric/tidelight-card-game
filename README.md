@@ -1,5 +1,11 @@
 # TIDELIGHT
 
+[![make.fun bounty](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+![rank](https://make.fun/badge/best-card-game-20261218-0000/womric/tidelight-card-game/rank.svg)
+![reward](https://make.fun/badge/best-card-game-20261218-0000/womric/tidelight-card-game/reward.svg)
+
+Entry for the [make.fun "Make the best card game" bounty](https://make.fun/bounty/best-card-game-20261218-0000).
+
 An original single-player card game for the desktop browser. Five stops stand
 between you, the Lantern Keeper, and the Drowned King — and what your cards are
 worth depends on the tide.
